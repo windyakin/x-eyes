@@ -48,7 +48,7 @@ x.com の個別ツイートURL（`x.com/{user}/status/{id}` 形式）を開い�
 |---|---|
 | ビューアページ UI | Vue.js 3 (Composition API, TypeScript) |
 | Background Script | TypeScript（Vite でビルド） |
-| ビルド | Vite + @samrum/vite-plugin-web-extension |
+| ビルド | Vite（manifest.json は vite.config.ts 内の自作プラグインで出力） |
 | パッケージング / 開発サーバー | web-ext（Mozilla 公式） |
 | CSS フレームワーク | Bootstrap 5 |
 | 拡張機能マニフェスト | Manifest V3 |
@@ -62,7 +62,6 @@ x.com の個別ツイートURL（`x.com/{user}/status/{id}` 形式）を開い�
     "vue": "^3.5.27"
   },
   "devDependencies": {
-    "@samrum/vite-plugin-web-extension": "^5.1.1",
     "@vitejs/plugin-vue": "^6.0.4",
     "typescript": "^5.9.3",
     "vite": "^7.3.1",
@@ -164,7 +163,7 @@ x-eyes/
     'https://video.twimg.com/*'
   ],
   background: {
-    scripts: ['src/background/index.ts'],
+    scripts: ['assets/background.js'],
     type: 'module'
   },
   web_accessible_resources: [{
